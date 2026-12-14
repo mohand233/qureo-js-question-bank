@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1526">
+<title>بنك أسئلة جافاسكريبت — الفصول 1-17</title>
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{background:#080e1b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:640px;padding:10px}
+button{font-family:inherit}
+
+/* Dark Revision-Hub style app */
+.qz-app { background: #0d1526; color: #e9eef7; border-radius: 24px; padding: 18px 16px 22px; font: inherit; }
+.qz-brand { display: flex; align-items: center; gap: 12px; padding: 4px 2px 14px; }
+.qz-logo { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #0d9488); display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; }
+.qz-bname { font-size: 19px; font-weight: 800; color: #f2f6fc; }
+.qz-bsub { font-size: 12.5px; color: #8fa0b8; margin-top: 2px; }
+
+.qz-panel { background: #16203a; border: 1px solid #243352; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+.qz-examrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qz-pill { background: #0b3d2e; color: #34d399; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 20px; border: 1px solid #14532d; }
+.qz-qcount { color: #e9eef7; font-weight: 600; font-size: 15px; }
+.qz-toolsrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.qz-timer { display: inline-flex; align-items: center; gap: 7px; background: #3a2a10; color: #fbbf24; border: 1px solid #6b4d16; font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.qz-iconbtn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2c3d5f; background: #1b2745; color: #b7c3d8; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.qz-iconbtn:active { background: #243352; }
+.qz-marked { background: #3a2a10; border-color: #6b4d16; }
+
+.qz-track { height: 8px; background: #1b2745; border-radius: 6px; overflow: hidden; margin: 4px 0 14px; }
+.qz-track span { display: block; height: 100%; background: linear-gradient(90deg, #10b981, #2dd4bf); border-radius: 6px; transition: width .3s; }
+.qz-trackhero { background: rgba(255,255,255,.18); }
+
+.qz-qcard { background: #16203a; border: 1px solid #243352; border-radius: 18px; padding: 16px 14px; scroll-margin-top: 12px; }
+.qz-qlabelrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qz-qlabel { font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #7d8ca6; font-weight: 700; }
+.qz-qid { font-size: 12px; font-weight: 700; color: #9db4d8; background: #1b2745; border: 1px solid #2c3d5f; padding: 3px 10px; border-radius: 10px; }
+.qz-stem { font-size: 19px; font-weight: 700; line-height: 1.5; color: #f2f6fc; margin: 2px 0 14px; white-space: pre-line; overflow-wrap: anywhere; }
+
+.qz-opts { display: flex; flex-direction: column; gap: 10px; }
+.qz-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; text-align: start; padding: 10px 14px; border: 1.5px solid #2c3d5f; border-radius: 14px; background: #1b2745; color: #e9eef7; font: inherit; font-size: 16px; cursor: pointer; }
+.qz-tag { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #0d1526; border: 1px solid #2c3d5f; color: #9db4d8; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.qz-otxt { flex: 1; overflow-wrap: anywhere; line-height: 1.45; }
+.qz-radio { flex: none; width: 22px; height: 22px; border: 2px solid #3a4d75; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; }
+.qz-sq + .qz-otxt + .qz-radio, .qz-opt .qz-radio { }
+.qz-picked { border-color: #10b981; background: #123527; }
+.qz-picked .qz-tag { background: #10b981; border-color: #10b981; color: #04261a; }
+.qz-picked .qz-radio { border-color: #10b981; background: #10b981; }
+.qz-picked .qz-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #04261a; }
+.qz-right { border-color: #10b981; background: #123527; }
+.qz-right .qz-tag { background: #10b981; border-color: #10b981; color: #04261a; }
+.qz-right .qz-radio { border-color: #10b981; background: #10b981; color: #04261a; }
+.qz-wrong { border-color: #ef4444; background: #3a1720; }
+.qz-wrong .qz-tag { background: #ef4444; border-color: #ef4444; color: #fff; }
+.qz-wrong .qz-radio { border-color: #ef4444; background: #ef4444; color: #fff; }
+
+.qz-items { display: flex; flex-direction: column; gap: 12px; }
+.qz-item { border-top: 1px dashed #2c3d5f; padding-top: 12px; }
+.qz-item:first-child { border-top: 0; padding-top: 0; }
+.qz-itxt { margin-bottom: 8px; overflow-wrap: anywhere; line-height: 1.5; color: #dbe4f2; }
+.qz-ilb { margin-inline-end: 8px; color: #7d8ca6; }
+.qz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-chip { min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 1.5px solid #2c3d5f; background: #1b2745; color: #e9eef7; font: inherit; font-size: 15px; cursor: pointer; }
+.qz-chip.qz-picked { border-color: #10b981; background: #123527; font-weight: 700; }
+.qz-chip.qz-right { border-color: #10b981; background: #123527; font-weight: 700; }
+.qz-chip.qz-wrong { border-color: #ef4444; background: #3a1720; font-weight: 700; }
+.qz-fix { margin-top: 6px; font-size: 13px; color: #34d399; font-weight: 600; }
+
+.qz-expl { margin-top: 14px; border-top: 1px solid #243352; padding-top: 12px; }
+.qz-res { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.qz-resok { color: #34d399; }
+.qz-resbad { color: #f87171; }
+.qz-ans { margin-bottom: 10px; overflow-wrap: anywhere; color: #e9eef7; }
+.qz-ar { background: #1b2745; border-inline-start: 4px solid #10b981; border-radius: 10px; padding: 10px 12px; line-height: 1.9; color: #dbe4f2; text-align: start; }
+
+.qz-navrow { display: flex; gap: 10px; margin-top: 16px; }
+.qz-prev { flex: 1; min-height: 52px; border-radius: 14px; border: 1.5px solid #2c3d5f; background: #16203a; color: #8fa0b8; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.qz-prev:disabled { opacity: .35; cursor: default; }
+.qz-next { flex: 1.4; min-height: 52px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #10b981, #0d9488); color: #04261a; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.qz-next:disabled { opacity: .35; cursor: default; }
+.qz-wide { width: 100%; flex: none; }
+.qz-hint { text-align: center; font-size: 13px; color: #7d8ca6; margin-top: 10px; }
+
+.qz-overlay { position: fixed; inset: 0; background: rgba(4, 8, 18, .72); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.qz-sheet { background: #16203a; border: 1px solid #243352; border-radius: 20px 20px 0 0; width: 100%; max-width: 640px; max-height: 78%; overflow: auto; padding: 16px; }
+.qz-sheethead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 16px; }
+.qz-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #8fa0b8; margin-bottom: 12px; }
+.qz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.qz-lg { width: 12px; height: 12px; border-radius: 4px; display: inline-block; background: #1b2745; border: 1px solid #2c3d5f; }
+.qz-lgdone { background: #10b981; border-color: #10b981; }
+.qz-lgmark { background: #fbbf24; border-color: #fbbf24; }
+.qz-lgcur { background: transparent; border-color: #2dd4bf; box-shadow: 0 0 0 2px #2dd4bf44; }
+.qz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.qz-gcell { min-height: 46px; border-radius: 12px; border: 1.5px solid #2c3d5f; background: #1b2745; color: #b7c3d8; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.qz-gdone { background: #123527; border-color: #10b981; color: #34d399; }
+.qz-gmark { box-shadow: inset 0 -4px 0 #fbbf24; }
+.qz-gcur { border-color: #2dd4bf; color: #2dd4bf; }
+
+.qz-hero { background: linear-gradient(135deg, #10b981, #0d9488); color: #fff; border-radius: 20px; padding: 26px 18px; text-align: center; margin: 4px 0 16px; }
+.qz-hemoji { font-size: 50px; line-height: 1.1; }
+.qz-hscore { font-size: 52px; font-weight: 800; margin: 8px 0 12px; }
+.qz-hmsg { font-size: 15.5px; font-weight: 600; margin-top: 12px; }
+.qz-htime { font-size: 13.5px; opacity: .92; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.qz-wl { background: #3a1720; border: 1.5px solid #ef4444; border-radius: 16px; padding: 14px; margin-bottom: 8px; }
+.qz-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.qz-jump { min-height: 44px; padding: 6px 12px; border: 1px solid #ef4444; background: #1b2745; color: #fca5a5; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.qz-sechd { font-size: 20px; font-weight: 800; margin: 18px 0 4px; color: #f2f6fc; }
+.qz-secname { color: #34d399; font-weight: 700; font-size: 12.5px; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .8px; }
+.qz-how { font-size: 14.5px; line-height: 1.8; color: #b7c3d8; margin: 10px 0; }
+.qz-arhow { color: #9db4d8; }
+.qz-foot { margin-top: 18px; }
+.qz-gradenow { width: 100%; margin-top: 14px; min-height: 50px; border-radius: 14px; border: 1.5px solid #6b4d16; background: #3a2a10; color: #fbbf24; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.qz-unans { background: #3a2a10; border: 1.5px solid #6b4d16; color: #fbbf24; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-weight: 600; line-height: 1.6; }
+.qz-gbtns { display: flex; gap: 10px; margin-top: 14px; }
+
+@media (min-width: 768px) {
+    .qz-app { padding: 24px 26px 28px; }
+    .qz-stem { font-size: 21px; }
+}
+
+
+
+/* question bank additions */
+.qz-code { direction: ltr; text-align: left; unicode-bidi: isolate; margin: 0 0 14px;
+  background: #0b1220; border: 1px solid #243352; border-inline-start: 4px solid #10b981;
+  border-radius: 12px; padding: 12px 14px; overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 13.8px; line-height: 1.55; color: #d7e3f4; white-space: pre; }
+.qz-code code { font: inherit; }
+.qz-reveal { width: 100%; margin-top: 12px; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid #2c3d5f; background: #1b2745; color: #9db4d8;
+  font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.qz-reveal:active { background: #243352; }
+.qz-rescorrect { color: #34d399; font-weight: 700; margin-bottom: 8px; overflow-wrap: anywhere; }
+.qz-opt .qz-otxt { text-align: start; }
+.qz-secsub { font-size: 12.5px; color: #7d8ca6; margin: 2px 0 8px; }
+.qz-ritem { background: #16203a; border: 1px solid #243352; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.qz-ritem .qz-stem { font-size: 16.5px; margin-bottom: 10px; }
+.qz-rline { font-size: 14px; line-height: 1.7; margin: 3px 0; overflow-wrap: anywhere; }
+.qz-rok { color: #34d399; }
+.qz-rbad { color: #f87171; }
+.qz-rmiss { color: #fbbf24; }
+.qz-tagline { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.qz-brand > div:last-child { min-width: 0; }
+.qz-bname { font-size: 17px; line-height: 1.35; }
+.qz-logo { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; font-size: 17px; color: #04261a; letter-spacing: -.5px; }
+.qz-examrow .qz-iconbtn:first-of-type { margin-inline-start: auto; }
+.qz-gbtns { flex-wrap: wrap; }
+.qz-gbtns > button { font-size: 15px; }
+.qz-hero { padding: 22px 16px; }
+.qz-hscore { font-size: 46px; margin: 2px 0 8px; }
+.qz-hmsg { margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const DATA = {
+ "title": "بنك أسئلة جافاسكريبت",
+ "questions": [
+  {
+   "id": "1-1",
+   "ch": 1,
+   "chName": "مقدمة",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(\"Hello\");\nconsole.log(\"World\");",
+   "opts": [
+    "HelloWorld",
+    "مفيش أي طباعة",
+    "Hello ثم World",
+    "World ثم Hello"
+   ],
+   "correct": 2,
+   "explain": "كل console.log بتطبع في سطر جديد، والتنفيذ من فوق لتحت بالترتيب."
+  },
+  {
+   "id": "1-2",
+   "ch": 1,
+   "chName": "مقدمة",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين نطبع كلمة Welcome على الشاشة. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "______(\"Welcome\");",
+   "opts": [
+    "print",
+    "console.log",
+    "console.write",
+    "log.console"
+   ],
+   "correct": 1,
+   "explain": "console.log هي الأمر اللي بيطبع اللي بين القوسين في الـ console."
+  },
+  {
+   "id": "1-3",
+   "ch": 1,
+   "chName": "مقدمة",
+   "type": "اختر السطر الصحيح",
+   "stem": "أي سطر بيطبع النص QUREO صح؟",
+   "code": "",
+   "opts": [
+    "print QUREO;",
+    "console.log(QUREO);",
+    "console.log = \"QUREO\";",
+    "console.log(\"QUREO\");"
+   ],
+   "correct": 3,
+   "explain": "النص لازم يكون بين علامتي تنصيص، وإلا جافاسكريبت بتدور على متغير اسمه QUREO ومش موجود."
+  },
+  {
+   "id": "1-4",
+   "ch": 1,
+   "chName": "مقدمة",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "// console.log(\"A\");\nconsole.log(\"B\");",
+   "opts": [
+    "A بس",
+    "A ثم B",
+    "B بس",
+    "مفيش أي طباعة"
+   ],
+   "correct": 2,
+   "explain": "السطر الأول تعليق (//) وجافاسكريبت بتتجاهله، فبيتنفذ السطر التاني بس."
+  },
+  {
+   "id": "2-1",
+   "ch": 2,
+   "chName": "الحسابات والنصوص",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(7 + 2);\nconsole.log(7 * 2);\nconsole.log(7 / 2);",
+   "opts": [
+    "9 ثم 14 ثم 3.5",
+    "9 ثم 12 ثم 3.5",
+    "9 ثم 14 ثم 3.50",
+    "9 ثم 14 ثم 3"
+   ],
+   "correct": 0,
+   "explain": "+ جمع، * ضرب، / قسمة عادية وبترجع الكسر لو فيه باقي."
+  },
+  {
+   "id": "2-2",
+   "ch": 2,
+   "chName": "الحسابات والنصوص",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(\"7\" + 2);",
+   "opts": [
+    "14",
+    "9",
+    "72",
+    "خطأ في النوع"
+   ],
+   "correct": 2,
+   "explain": "لما يكون فيه نص، علامة + بتلزق (تجمع نصوص) والرقم بيتحول لنص، فالناتج بيبقى 72."
+  },
+  {
+   "id": "2-3",
+   "ch": 2,
+   "chName": "الحسابات والنصوص",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع 1. إيه العلامة اللي تتكتب مكان الفراغ؟",
+   "code": "console.log(10 ____ 3);",
+   "opts": [
+    "+",
+    "%",
+    "/",
+    "*"
+   ],
+   "correct": 1,
+   "explain": "علامة % بترجع باقي القسمة، و10 % 3 = 1."
+  },
+  {
+   "id": "2-4",
+   "ch": 2,
+   "chName": "الحسابات والنصوص",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(\"Total: \" + 3 + 4);",
+   "opts": [
+    "Total: 34",
+    "Total: 7",
+    "Total: 343",
+    "خطأ"
+   ],
+   "correct": 0,
+   "explain": "التنفيذ من الشمال لليمين: الأول بنجمع النص Total مع 3 فيبقى نص واحد، وبعدين بنضيف 4 على النص فيبقى Total: 34."
+  },
+  {
+   "id": "3-1",
+   "ch": 3,
+   "chName": "المتغيرات",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let x = 15;\nconsole.log(x);\nx = 16;\nconsole.log(x);",
+   "opts": [
+    "16 ثم 16",
+    "15 ثم 16",
+    "15 ثم 15",
+    "16 ثم 15"
+   ],
+   "correct": 1,
+   "explain": "أول console.log اتنفذ قبل تغيير القيمة فطبع 15، وبعدين x بقى 16."
+  },
+  {
+   "id": "3-2",
+   "ch": 3,
+   "chName": "المتغيرات",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "let age = 20;\nconsole.log(Age);",
+   "opts": [
+    "خطأ في السطر الأول",
+    "خطأ: Age مش موجودة (ReferenceError)",
+    "20",
+    "undefined"
+   ],
+   "correct": 1,
+   "explain": "أسماء المتغيرات حساسة لحالة الحروف، Age مش زي age."
+  },
+  {
+   "id": "3-3",
+   "ch": 3,
+   "chName": "المتغيرات",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع 60. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "____ score = 50;\nconsole.log(score + 10);",
+   "opts": [
+    "if",
+    "console.log",
+    "=",
+    "let"
+   ],
+   "correct": 3,
+   "explain": "لازم نعرّف المتغير بكلمة let قبل ما نستخدمه."
+  },
+  {
+   "id": "3-4",
+   "ch": 3,
+   "chName": "المتغيرات",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let a = 5;\nlet b = a + 3;\na = 1;\nconsole.log(b);",
+   "opts": [
+    "6",
+    "4",
+    "1",
+    "8"
+   ],
+   "correct": 3,
+   "explain": "b خد قيمة a وقت التعريف (5 + 3 = 8)، وتغيير a بعد كده مبيأثرش على b."
+  },
+  {
+   "id": "4-1",
+   "ch": 4,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let price = 20;\nlet count = 3;\nconsole.log(price * count);",
+   "opts": [
+    "3",
+    "20",
+    "60",
+    "23"
+   ],
+   "correct": 2,
+   "explain": "20 × 3 = 60، والمتغيرين اتعرفوا بالقيم صح."
+  },
+  {
+   "id": "4-2",
+   "ch": 4,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(\"5\" + 5);\nconsole.log(5 + 5);",
+   "opts": [
+    "10 ثم 55",
+    "10 ثم 10",
+    "55 ثم 55",
+    "55 ثم 10"
+   ],
+   "correct": 3,
+   "explain": "الأول فيه نص فبيلزق، والتاني رقمين فبيتجمعوا."
+  },
+  {
+   "id": "4-3",
+   "ch": 4,
+   "chName": "مراجعة فهم",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Hi Ali. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let name = \"Ali\";\nconsole.log(\"Hi \" + ____);",
+   "opts": [
+    "let name",
+    "Ali",
+    "\"name\"",
+    "name"
+   ],
+   "correct": 3,
+   "explain": "بنكتب اسم المتغير من غير علامات تنصيص عشان قيمته هي اللي تظهر."
+  },
+  {
+   "id": "4-4",
+   "ch": 4,
+   "chName": "مراجعة فهم",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "let 2x = 10;\nconsole.log(2x);",
+   "opts": [
+    "2x",
+    "خطأ: ناقصة let",
+    "10",
+    "خطأ: اسم المتغير ممنوع يبدأ برقم"
+   ],
+   "correct": 3,
+   "explain": "أسماء المتغيرات لازم تبدأ بحرف أو _ أو $، مش برقم."
+  },
+  {
+   "id": "5-1",
+   "ch": 5,
+   "chName": "جملة if",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let score = 60;\nif (score >= 50) {\n  console.log(\"Pass\");\n}",
+   "opts": [
+    "Pass",
+    "Done",
+    "خطأ",
+    "مفيش أي طباعة"
+   ],
+   "correct": 0,
+   "explain": "الشرط 60 >= 50 صح، فالكود اللي جوه الـ if اتنفذ."
+  },
+  {
+   "id": "5-2",
+   "ch": 5,
+   "chName": "جملة if",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let age = 15;\nif (age >= 18) {\n  console.log(\"Adult\");\n}\nconsole.log(\"Done\");",
+   "opts": [
+    "Adult ثم Done",
+    "مفيش أي طباعة",
+    "Adult بس",
+    "Done بس"
+   ],
+   "correct": 3,
+   "explain": "الشرط غلط فاتخطى اللي جوه الـ if، وDone مكتوبة بره الـ if فبتتنفذ دايمًا."
+  },
+  {
+   "id": "5-3",
+   "ch": 5,
+   "chName": "جملة if",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Yes. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let n = 8;\nif (n % 2 ____ 0) {\n  console.log(\"Yes\");\n}",
+   "opts": [
+    "%",
+    "=",
+    "==",
+    ">="
+   ],
+   "correct": 2,
+   "explain": "n % 2 بيرجع 0 لو الرقم زوجي، وبنقارن بـ ==."
+  },
+  {
+   "id": "5-4",
+   "ch": 5,
+   "chName": "جملة if",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "let x = 5;\nif x > 3 {\n  console.log(\"Big\");\n}",
+   "opts": [
+    "خطأ: الشرط لازم يكون بين قوسين (x > 3)",
+    "خطأ: ناقص قوس معقوف }",
+    "Big",
+    "خطأ: x مش متعرّف"
+   ],
+   "correct": 0,
+   "explain": "بعد if لازم قوسين حوالين الشرط."
+  },
+  {
+   "id": "6-1",
+   "ch": 6,
+   "chName": "if / else",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let age = 12;\nif (age >= 18) {\n  console.log(\"Adult\");\n} else {\n  console.log(\"Child\");\n}",
+   "opts": [
+    "Adult ثم Child",
+    "Child",
+    "مفيش أي طباعة",
+    "Adult"
+   ],
+   "correct": 1,
+   "explain": "الشرط 12 >= 18 غلط فاتنفذ الـ else."
+  },
+  {
+   "id": "6-2",
+   "ch": 6,
+   "chName": "if / else",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let score = 50;\nif (score > 50) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Fail\");\n}",
+   "opts": [
+    "Pass ثم Fail",
+    "Fail",
+    "مفيش أي طباعة",
+    "Pass"
+   ],
+   "correct": 1,
+   "explain": "الشرط > مش >=، و50 مش أكبر من 50 فاتنفذ الـ else."
+  },
+  {
+   "id": "6-3",
+   "ch": 6,
+   "chName": "if / else",
+   "type": "أكمل الفراغ",
+   "stem": "إيه اللي يتكتب مكان الفراغ عشان الكود يبقى صح؟",
+   "code": "let n = 3;\nif (n > 0) {\n  console.log(\"Positive\");\n} ____ {\n  console.log(\"Not positive\");\n}",
+   "opts": [
+    "else if",
+    "if",
+    "}",
+    "else"
+   ],
+   "correct": 3,
+   "explain": "الـ else هي اللي بتتنفذ لما شرط الـ if يبقى غلط."
+  },
+  {
+   "id": "6-4",
+   "ch": 6,
+   "chName": "if / else",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "let x = 10;\nif (x > 5) {\n  console.log(\"A\");\n} else (x <= 5) {\n  console.log(\"B\");\n}",
+   "opts": [
+    "خطأ: else مش بتاخد شرط بين قوسين",
+    "B",
+    "خطأ: ناقص قوس معقوف",
+    "A ثم B"
+   ],
+   "correct": 0,
+   "explain": "else بتتنفذ لما شرط الـ if يبقى غلط، فمينفعش يبقى بعدها (شرط)."
+  },
+  {
+   "id": "7-1",
+   "ch": 7,
+   "chName": "else if",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let grade = 75;\nif (grade >= 90) {\n  console.log(\"A\");\n} else if (grade >= 70) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
+   "opts": [
+    "A ثم B",
+    "B",
+    "A",
+    "C"
+   ],
+   "correct": 1,
+   "explain": "أول شرط غلط، وتاني شرط 75 >= 70 صح فطبع B."
+  },
+  {
+   "id": "7-2",
+   "ch": 7,
+   "chName": "else if",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let n = 0;\nif (n > 0) {\n  console.log(\"Positive\");\n} else if (n < 0) {\n  console.log(\"Negative\");\n} else {\n  console.log(\"Zero\");\n}",
+   "opts": [
+    "Zero",
+    "Positive",
+    "مفيش أي طباعة",
+    "Negative"
+   ],
+   "correct": 0,
+   "explain": "0 مش أكبر من 0 ولا أصغر منها، فالشرطين غلط واتنفذ الـ else."
+  },
+  {
+   "id": "7-3",
+   "ch": 7,
+   "chName": "else if",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let score = 95;\nif (score >= 50) {\n  console.log(\"Pass\");\n} else if (score >= 90) {\n  console.log(\"Excellent\");\n}",
+   "opts": [
+    "مفيش أي طباعة",
+    "Excellent",
+    "Pass",
+    "Pass ثم Excellent"
+   ],
+   "correct": 2,
+   "explain": "أول شرط صح فاتنفذ، والـ else if بتتخطى، فالترتيب مهم."
+  },
+  {
+   "id": "7-4",
+   "ch": 7,
+   "chName": "else if",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Medium. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let x = 7;\nif (x > 10) {\n  console.log(\"Big\");\n} ____ if (x > 5) {\n  console.log(\"Medium\");\n} else {\n  console.log(\"Small\");\n}",
+   "opts": [
+    "if",
+    "else if",
+    "else",
+    "while"
+   ],
+   "correct": 2,
+   "explain": "عشان نربط شرط تاني بشرط الـ if الأول بنستخدم else if."
+  },
+  {
+   "id": "8-1",
+   "ch": 8,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let n = 4;\nif (n % 2 == 0) {\n  console.log(\"Even\");\n} else {\n  console.log(\"Odd\");\n}",
+   "opts": [
+    "خطأ",
+    "Odd",
+    "Even",
+    "Even ثم Odd"
+   ],
+   "correct": 2,
+   "explain": "4 % 2 = 0 فالشرط صح."
+  },
+  {
+   "id": "8-2",
+   "ch": 8,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let a = 10;\nlet b = 20;\nif (a > b) {\n  console.log(\"A\");\n} else if (a < b) {\n  console.log(\"B\");\n} else {\n  console.log(\"Equal\");\n}",
+   "opts": [
+    "A ثم B",
+    "A",
+    "Equal",
+    "B"
+   ],
+   "correct": 3,
+   "explain": "10 > 20 غلط، لكن 10 < 20 صح فاتنفذ الـ else if."
+  },
+  {
+   "id": "8-3",
+   "ch": 8,
+   "chName": "مراجعة فهم",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "let x = 3;\nif (x == 3) {\n  console.log(\"Three\");\n} else if {\n  console.log(\"Other\");\n}",
+   "opts": [
+    "خطأ: ناقص قوس معقوف }",
+    "Three ثم Other",
+    "خطأ: else if ناقصها شرط بين قوسين",
+    "Other"
+   ],
+   "correct": 2,
+   "explain": "else if لازم بعدها (شرط)، مش قوس معقوف على طول."
+  },
+  {
+   "id": "8-4",
+   "ch": 8,
+   "chName": "مراجعة فهم",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Adult. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let age = 20;\nif (age < 13) {\n  console.log(\"Child\");\n} ____ (age < 18) {\n  console.log(\"Teen\");\n} else {\n  console.log(\"Adult\");\n}",
+   "opts": [
+    "else if",
+    "else",
+    "else if else",
+    "if"
+   ],
+   "correct": 0,
+   "explain": "بنضيف شرط تاني بـ else if، و20 مش أقل من 13 ولا من 18 فطبع Adult."
+  },
+  {
+   "id": "9-1",
+   "ch": 9,
+   "chName": "العامل المنطقي",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(5 > 3 && 2 > 1);\nconsole.log(5 > 3 && 1 > 2);",
+   "opts": [
+    "true ثم true",
+    "true ثم false",
+    "false ثم false",
+    "false ثم true"
+   ],
+   "correct": 1,
+   "explain": "&& بترجع true بس لما الشرطين صح. في السطر التاني 1 > 2 غلط."
+  },
+  {
+   "id": "9-2",
+   "ch": 9,
+   "chName": "العامل المنطقي",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(3 > 5 || 4 > 2);\nconsole.log(!true);",
+   "opts": [
+    "false ثم true",
+    "false ثم false",
+    "true ثم true",
+    "true ثم false"
+   ],
+   "correct": 3,
+   "explain": "|| بتكفي فيها شرط واحد صح، و! بتقلب القيمة."
+  },
+  {
+   "id": "9-3",
+   "ch": 9,
+   "chName": "العامل المنطقي",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let age = 20;\nlet hasID = false;\nif (age >= 18 && hasID) {\n  console.log(\"Allowed\");\n} else {\n  console.log(\"Denied\");\n}",
+   "opts": [
+    "خطأ",
+    "Allowed",
+    "Allowed ثم Denied",
+    "Denied"
+   ],
+   "correct": 3,
+   "explain": "hasID = false، والـ && عايزة الاتنين true."
+  },
+  {
+   "id": "9-4",
+   "ch": 9,
+   "chName": "العامل المنطقي",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Inside. إيه العلامة اللي تتكتب مكان الفراغ؟",
+   "code": "let n = 7;\nif (n > 10 ____ n < 15) {\n  console.log(\"Inside\");\n} else {\n  console.log(\"Outside\");\n}",
+   "opts": [
+    "!",
+    "&&",
+    "==",
+    "||"
+   ],
+   "correct": 3,
+   "explain": "7 > 10 غلط بس 7 < 15 صح، فالـ || (أو) هي اللي بتخلي الشرط صح."
+  },
+  {
+   "id": "10-1",
+   "ch": 10,
+   "chName": "العملية التكرارية",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+   "opts": [
+    "1 ثم 2 ثم 3 ثم 4",
+    "3 ثم 2 ثم 1",
+    "1 ثم 2 ثم 3",
+    "0 ثم 1 ثم 2"
+   ],
+   "correct": 2,
+   "explain": "اللوب بتبدأ من 1 وتزيد 1 كل لفة وتقف لما i تبقى أكبر من 3."
+  },
+  {
+   "id": "10-2",
+   "ch": 10,
+   "chName": "العملية التكرارية",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "for (let i = 0; i < 4; i++) {\n  console.log(i);\n}",
+   "opts": [
+    "0 ثم 1 ثم 2",
+    "0 ثم 1 ثم 2 ثم 3",
+    "1 ثم 2 ثم 3 ثم 4",
+    "1 ثم 2 ثم 3"
+   ],
+   "correct": 1,
+   "explain": "البداية من 0، والشرط i < 4 فآخر قيمة 3."
+  },
+  {
+   "id": "10-3",
+   "ch": 10,
+   "chName": "العملية التكرارية",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع 1 2 3 4 5. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "for (let i = 1; i ____ 5; i++) {\n  console.log(i);\n}",
+   "opts": [
+    "==",
+    ">=",
+    "<",
+    "<="
+   ],
+   "correct": 3,
+   "explain": "لو استخدمنا < اللوب كانت وقفت عند 4."
+  },
+  {
+   "id": "10-4",
+   "ch": 10,
+   "chName": "العملية التكرارية",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total = total + i;\n}\nconsole.log(total);",
+   "opts": [
+    "24",
+    "10",
+    "4",
+    "6"
+   ],
+   "correct": 1,
+   "explain": "1 + 2 + 3 + 4 = 10."
+  },
+  {
+   "id": "11-1",
+   "ch": 11,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "for (let i = 3; i >= 1; i--) {\n  console.log(i);\n}",
+   "opts": [
+    "3 ثم 2 ثم 1 ثم 0",
+    "مفيش أي طباعة",
+    "1 ثم 2 ثم 3",
+    "3 ثم 2 ثم 1"
+   ],
+   "correct": 3,
+   "explain": "i-- بتنقص 1 كل لفة، والشرط i >= 1."
+  },
+  {
+   "id": "11-2",
+   "ch": 11,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let count = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i % 2 == 0) {\n    count = count + 1;\n  }\n}\nconsole.log(count);",
+   "opts": [
+    "3",
+    "2",
+    "5",
+    "1"
+   ],
+   "correct": 1,
+   "explain": "الأرقام الزوجية من 1 لـ 5 هي 2 و4، فالعدّاد بقى 2."
+  },
+  {
+   "id": "11-3",
+   "ch": 11,
+   "chName": "مراجعة فهم",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "for (let i = 1; i <= 3; i++) {\n  console.log(i);",
+   "opts": [
+    "1 ثم 2 ثم 3",
+    "خطأ: i++ ناقصة",
+    "خطأ: لازم i < 3",
+    "خطأ: القوس المعقوف } بتاع اللوب ناقص"
+   ],
+   "correct": 3,
+   "explain": "كل { لازم يقفلها }، وإلا الكود مش هيتنفذ."
+  },
+  {
+   "id": "11-4",
+   "ch": 11,
+   "chName": "مراجعة فهم",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع 6. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total = total + ____;\n}\nconsole.log(total);",
+   "opts": [
+    "total",
+    "i",
+    "3",
+    "1"
+   ],
+   "correct": 1,
+   "explain": "بنجمع قيم i: 1 + 2 + 3 = 6."
+  },
+  {
+   "id": "12-1",
+   "ch": 12,
+   "chName": "الدالة (1)",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function hello() {\n  console.log(\"Hi\");\n}\nhello();",
+   "opts": [
+    "Hi",
+    "undefined",
+    "hello",
+    "مفيش أي طباعة"
+   ],
+   "correct": 0,
+   "explain": "استدعينا الدالة hello() فالكود اللي جواها اتنفذ."
+  },
+  {
+   "id": "12-2",
+   "ch": 12,
+   "chName": "الدالة (1)",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function add() {\n  return 3 + 4;\n}\nconsole.log(add());",
+   "opts": [
+    "مفيش أي طباعة",
+    "undefined",
+    "3 + 4",
+    "7"
+   ],
+   "correct": 3,
+   "explain": "الدالة بترجع 3 + 4 = 7، والـ console.log بتطبع القيمة الراجعة."
+  },
+  {
+   "id": "12-3",
+   "ch": 12,
+   "chName": "الدالة (1)",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function test() {\n  console.log(\"Run\");\n}\nconsole.log(\"End\");",
+   "opts": [
+    "Run ثم End",
+    "Run بس",
+    "مفيش أي طباعة",
+    "End بس"
+   ],
+   "correct": 3,
+   "explain": "الدالة اتعرفت بس محدش استدعاها، فبيتنفذ السطر الأخير بس."
+  },
+  {
+   "id": "12-4",
+   "ch": 12,
+   "chName": "الدالة (1)",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع 5. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "function five() {\n  ____ 5;\n}\nconsole.log(five());",
+   "opts": [
+    "print",
+    "return",
+    "let",
+    "console.log"
+   ],
+   "correct": 1,
+   "explain": "من غير return الدالة بترجع undefined."
+  },
+  {
+   "id": "13-1",
+   "ch": 13,
+   "chName": "الدالة (2)",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(1, 2));",
+   "opts": [
+    "12",
+    "a + b",
+    "3",
+    "undefined"
+   ],
+   "correct": 2,
+   "explain": "a = 1 وb = 2، فالدالة بترجع 3."
+  },
+  {
+   "id": "13-2",
+   "ch": 13,
+   "chName": "الدالة (2)",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function double(n) {\n  return n * 2;\n}\nconsole.log(double(4));",
+   "opts": [
+    "n * 2",
+    "4",
+    "8",
+    "undefined"
+   ],
+   "correct": 2,
+   "explain": "4 × 2 = 8."
+  },
+  {
+   "id": "13-3",
+   "ch": 13,
+   "chName": "الدالة (2)",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function sub(a, b) {\n  return a - b;\n}\nconsole.log(sub(10, 4) + 1);",
+   "opts": [
+    "6",
+    "7",
+    "undefined",
+    "10"
+   ],
+   "correct": 1,
+   "explain": "sub(10, 4) = 6، وبعدين 6 + 1 = 7."
+  },
+  {
+   "id": "13-4",
+   "ch": 13,
+   "chName": "الدالة (2)",
+   "type": "اختر السطر الصحيح",
+   "stem": "أي سطر بيستدعي دالة اسمها show ويبعتها القيمة A؟",
+   "code": "",
+   "opts": [
+    "show = \"A\";",
+    "function show(\"A\");",
+    "show[\"A\"];",
+    "show(\"A\");"
+   ],
+   "correct": 3,
+   "explain": "بنستدعي الدالة باسمها وبعدها قوسين فيهم القيمة."
+  },
+  {
+   "id": "14-1",
+   "ch": 14,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function square(n) {\n  return n * n;\n}\nconsole.log(square(3) + 1);",
+   "opts": [
+    "undefined",
+    "9",
+    "10",
+    "6"
+   ],
+   "correct": 2,
+   "explain": "square(3) = 9، وبعدين 9 + 1 = 10."
+  },
+  {
+   "id": "14-2",
+   "ch": 14,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function max(a, b) {\n  if (a > b) {\n    return a;\n  } else {\n    return b;\n  }\n}\nconsole.log(max(4, 9));",
+   "opts": [
+    "max",
+    "9",
+    "4",
+    "undefined"
+   ],
+   "correct": 1,
+   "explain": "4 > 9 غلط فاتنفذ الـ else ورجّع b = 9."
+  },
+  {
+   "id": "14-3",
+   "ch": 14,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function add(a, b) {\n  a + b;\n}\nconsole.log(add(2, 3));",
+   "opts": [
+    "undefined",
+    "5",
+    "خطأ",
+    "0"
+   ],
+   "correct": 0,
+   "explain": "مفيش return، فالدالة بترجع undefined حتى لو حسبت 2 + 3 جواها."
+  },
+  {
+   "id": "14-4",
+   "ch": 14,
+   "chName": "مراجعة فهم",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Positive. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "function check(n) {\n  if (n > 0) {\n    ____ \"Positive\";\n  } else {\n    return \"Other\";\n  }\n}\nconsole.log(check(5));",
+   "opts": [
+    "console.log",
+    "break",
+    "=",
+    "return"
+   ],
+   "correct": 3,
+   "explain": "من غير return القيمة بترجع undefined."
+  },
+  {
+   "id": "15-1",
+   "ch": 15,
+   "chName": "الأنواع",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(typeof 5);\nconsole.log(typeof \"5\");\nconsole.log(typeof true);",
+   "opts": [
+    "string ثم string ثم boolean",
+    "number ثم string ثم undefined",
+    "number ثم number ثم boolean",
+    "number ثم string ثم boolean"
+   ],
+   "correct": 3,
+   "explain": "typeof بترجع نوع القيمة: رقم، نص، قيمة منطقية."
+  },
+  {
+   "id": "15-2",
+   "ch": 15,
+   "chName": "الأنواع",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let x;\nconsole.log(typeof x);",
+   "opts": [
+    "number",
+    "undefined",
+    "خطأ",
+    "null"
+   ],
+   "correct": 1,
+   "explain": "المتغير اتعرّف بس من غير قيمة، فنوعه undefined."
+  },
+  {
+   "id": "15-3",
+   "ch": 15,
+   "chName": "الأنواع",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "console.log(5 + \"5\");\nconsole.log(typeof (5 + \"5\"));",
+   "opts": [
+    "10 ثم number",
+    "55 ثم string",
+    "55 ثم number",
+    "10 ثم string"
+   ],
+   "correct": 1,
+   "explain": "+ مع نص بتلزق، والناتج نص فنوعه string."
+  },
+  {
+   "id": "15-4",
+   "ch": 15,
+   "chName": "الأنواع",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع Yes. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let n = 7;\nif (____ n == \"number\") {\n  console.log(\"Yes\");\n}",
+   "opts": [
+    "typeof",
+    "kind",
+    "type",
+    "is"
+   ],
+   "correct": 0,
+   "explain": "typeof بترجع نوع القيمة كنص، فمقارنة الناتج بكلمة number بتطلع true."
+  },
+  {
+   "id": "16-1",
+   "ch": 16,
+   "chName": "المصفوفة",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let colors = [\"red\", \"green\", \"blue\"];\nconsole.log(colors[0]);",
+   "opts": [
+    "blue",
+    "red",
+    "green",
+    "undefined"
+   ],
+   "correct": 1,
+   "explain": "الفهرس بيبدأ من 0، فـ colors[0] هو أول عنصر."
+  },
+  {
+   "id": "16-2",
+   "ch": 16,
+   "chName": "المصفوفة",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let nums = [10, 20, 30];\nconsole.log(nums.length);\nconsole.log(nums[1]);",
+   "opts": [
+    "3 ثم 10",
+    "2 ثم 20",
+    "3 ثم 20",
+    "2 ثم 10"
+   ],
+   "correct": 2,
+   "explain": "length = عدد العناصر 3، وnums[1] هو العنصر التاني 20."
+  },
+  {
+   "id": "16-3",
+   "ch": 16,
+   "chName": "المصفوفة",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let arr = [1, 2, 3];\nconsole.log(arr[3]);",
+   "opts": [
+    "3",
+    "خطأ",
+    "undefined",
+    "null"
+   ],
+   "correct": 2,
+   "explain": "آخر عنصر فهرسه 2، فـ arr[3] مش موجود وبيرجع undefined."
+  },
+  {
+   "id": "16-4",
+   "ch": 16,
+   "chName": "المصفوفة",
+   "type": "أكمل الفراغ",
+   "stem": "عايزين الكود يطبع banana. إيه اللي يتكتب مكان الفراغ؟",
+   "code": "let fruits = [\"apple\", \"banana\", \"mango\"];\nconsole.log(fruits[____]);",
+   "opts": [
+    "2",
+    "\"banana\"",
+    "1",
+    "0"
+   ],
+   "correct": 2,
+   "explain": "banana هو العنصر التاني، وفهرسه 1."
+  },
+  {
+   "id": "17-1",
+   "ch": 17,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "let arr = [2, 4, 6];\nlet sum = 0;\nfor (let i = 0; i < arr.length; i++) {\n  sum = sum + arr[i];\n}\nconsole.log(sum);",
+   "opts": [
+    "3",
+    "6",
+    "24",
+    "12"
+   ],
+   "correct": 3,
+   "explain": "2 + 4 + 6 = 12، واللوب بلف على كل عناصر المصفوفة."
+  },
+  {
+   "id": "17-2",
+   "ch": 17,
+   "chName": "مراجعة فهم",
+   "type": "اطبع الناتج",
+   "stem": "إيه اللي هيظهر على الشاشة؟",
+   "code": "function check(n) {\n  if (n % 2 == 0) {\n    return \"Even\";\n  } else {\n    return \"Odd\";\n  }\n}\nconsole.log(check(7));",
+   "opts": [
+    "7",
+    "Even",
+    "Odd",
+    "undefined"
+   ],
+   "correct": 2,
+   "explain": "7 % 2 = 1 (مش 0) فالشرط غلط ورجّعت Odd."
+  },
+  {
+   "id": "17-3",
+   "ch": 17,
+   "chName": "مراجعة فهم",
+   "type": "اكتشف الخطأ",
+   "stem": "إيه الغلط في الكود ده؟",
+   "code": "let nums = [1, 2, 3];\nfor (let i = 0; i <= nums.length; i++) {\n  console.log(nums[i]);\n}",
+   "opts": [
+    "خطأ: المصفوفة فاضية",
+    "خطأ: ناقص قوس معقوف }",
+    "خطأ: الشرط لازم يكون i < nums.length مش <=",
+    "1 ثم 2 ثم 3"
+   ],
+   "correct": 2,
+   "explain": "الفهارس من 0 لـ length - 1، فالـ <= بتخلي اللوب تلف مرة زيادة وتطبع undefined."
+  },
+  {
+   "id": "17-4",
+   "ch": 17,
+   "chName": "مراجعة فهم",
+   "type": "اختر السطر الصحيح",
+   "stem": "عايزين نغيّر العنصر B لـ X. أي سطر صح؟",
+   "code": "let letters = [\"A\", \"B\", \"C\"];",
+   "opts": [
+    "letters[1] = \"X\";",
+    "letters[\"B\"] = \"X\";",
+    "letters[2] = \"X\";",
+    "letters = \"X\";"
+   ],
+   "correct": 0,
+   "explain": "B هو العنصر التاني وفهرسه 1، والتعديل بيتم بالفهرس."
+  }
+ ]
+};
+const L = ['أ','ب','ج','د'];
+const N = DATA.questions.length;
+const app = document.getElementById('app');
+const ans = new Array(N).fill(null);
+const revealed = new Set();
+const marked = new Set();
+let cur = 0, done = false, timerId = null, t0 = Date.now(), wrongOnly = false;
+
+function fmt(ms){ const m = Math.floor(ms/60000), s = Math.floor(ms/1000)%60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function answered(){ return ans.filter(a => a !== null).length; }
+
+function startTimer(){
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(() => {
+    const el = document.getElementById('timer');
+    if (el) el.textContent = fmt(Date.now() - t0);
+  }, 500);
+}
+
+function brand(){
+  return `<div class="qz-brand">
+    <div class="qz-logo">JS</div>
+    <div><div class="qz-bname">بنك أسئلة جافاسكريبت</div>
+    <div class="qz-bsub">الفصول 1 إلى 17 · 68 سؤال</div></div>
+  </div>`;
+}
+
+function renderQuiz(){
+  const q = DATA.questions[cur];
+  const pct = Math.round(answered()/N*100);
+  const picked = ans[cur];
+  const showAns = revealed.has(cur);
+  let opts = q.opts.map((o,k) => {
+    let cls = 'qz-opt';
+    if (showAns && k === q.correct) cls += ' qz-right';
+    else if (showAns && k === picked) cls += ' qz-wrong';
+    else if (picked === k) cls += ' qz-picked';
+    return `<button class="${cls}" data-k="${k}">
+      <span class="qz-tag">${L[k]}</span>
+      <span class="qz-otxt"><bdi>${esc(o)}</bdi></span>
+      <span class="qz-radio"></span></button>`;
+  }).join('');
+
+  app.innerHTML = `<div class="qz-app">
+    ${brand()}
+    <div class="qz-panel">
+      <div class="qz-examrow">
+        <span class="qz-pill">كل الفصول</span>
+        <span class="qz-qcount">${N} سؤال</span>
+        <button class="qz-iconbtn ${marked.has(cur)?'qz-marked':''}" id="markBtn" title="علّم السؤال">⚑</button>
+        <button class="qz-iconbtn" id="gridBtn" title="كل الأسئلة">▦</button>
+      </div>
+      <div class="qz-toolsrow">
+        <span class="qz-timer">⏱ <b id="timer">${fmt(Date.now()-t0)}</b></span>
+        <span style="color:#8fa0b8;font-size:13.5px;font-weight:600">${answered()} / ${N} تم حلها</span>
+      </div>
+    </div>
+    <div class="qz-track"><span style="width:${pct}%"></span></div>
+
+    <div class="qz-qcard">
+      <div class="qz-qlabelrow">
+        <span class="qz-qlabel">الفصل ${q.ch} · ${esc(q.chName)}</span>
+        <span class="qz-qid">${q.id}</span>
+      </div>
+      <div class="qz-stem">${esc(q.stem)}</div>
+      ${q.code ? `<pre class="qz-code"><code>${esc(q.code)}</code></pre>` : ''}
+      <div class="qz-opts">${opts}</div>
+      ${showAns
+        ? `<div class="qz-expl">
+             <div class="qz-rescorrect">الإجابة الصح: ${L[q.correct]}) <bdi>${esc(q.opts[q.correct])}</bdi></div>
+             <div class="qz-ar">${esc(q.explain)}</div>
+           </div>`
+        : `<button class="qz-reveal" id="revealBtn">شوف الإجابة</button>`}
+    </div>
+
+    <div class="qz-navrow">
+      <button class="qz-prev" id="prevBtn" ${cur===0?'disabled':''}>السابق</button>
+      <button class="qz-next" id="nextBtn">${cur===N-1?'آخر سؤال':'التالي'}</button>
+    </div>
+    <button class="qz-gradenow" id="gradeNow">خلصت — شوف الدرجة</button>
+    <div class="qz-hint">الإجابة مش بتظهر لوحدها. اضغط «شوف الإجابة» لو حبيت تعرفها في أي وقت.</div>
+  </div>`;
+
+  document.querySelectorAll('.qz-opt').forEach(btn => {
+    btn.onclick = () => { ans[cur] = +btn.dataset.k; renderQuiz(); };
+  });
+  document.getElementById('prevBtn').onclick = () => { if (cur>0){ cur--; renderQuiz(); } };
+  document.getElementById('nextBtn').onclick = () => { if (cur<N-1){ cur++; renderQuiz(); } };
+  document.getElementById('markBtn').onclick = () => { marked.has(cur)?marked.delete(cur):marked.add(cur); renderQuiz(); };
+  document.getElementById('gridBtn').onclick = openGrid;
+  document.getElementById('gradeNow').onclick = grade;
+  const rv = document.getElementById('revealBtn');
+  if (rv) rv.onclick = () => { revealed.add(cur); renderQuiz(); };
+  startTimer();
+}
+
+function openGrid(){
+  const cells = DATA.questions.map((q,k) => {
+    let cls = 'qz-gcell';
+    if (ans[k] !== null) cls += ' qz-gdone';
+    if (marked.has(k)) cls += ' qz-gmark';
+    if (k === cur) cls += ' qz-gcur';
+    return `<button class="${cls}" data-k="${k}">${k+1}</button>`;
+  }).join('');
+  const ov = document.createElement('div');
+  ov.className = 'qz-overlay';
+  ov.innerHTML = `<div class="qz-sheet">
+    <div class="qz-sheethead"><b>كل الأسئلة</b><button class="qz-iconbtn" id="closeGrid">✕</button></div>
+    <div class="qz-legend">
+      <span><i class="qz-lg qz-lgdone"></i> اتحل</span>
+      <span><i class="qz-lg qz-lgmark"></i> متعلّم</span>
+      <span><i class="qz-lg qz-lgcur"></i> الحالي</span>
+    </div>
+    <div class="qz-grid">${cells}</div>
+    <button class="qz-gradenow" id="gradeFromGrid">خلصت — شوف الدرجة</button>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#closeGrid').onclick = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  ov.querySelectorAll('.qz-gcell').forEach(c => {
+    c.onclick = () => { cur = +c.dataset.k; ov.remove(); renderQuiz(); };
+  });
+  ov.querySelector('#gradeFromGrid').onclick = () => { ov.remove(); grade(); };
+}
+
+function grade(){
+  done = true;
+  if (timerId) clearInterval(timerId);
+  const total = Date.now() - t0;
+  const correct = DATA.questions.filter((q,k) => ans[k] === q.correct).length;
+  const pct = Math.round(correct/N*100);
+  const blank = ans.filter(a => a === null).length;
+  let msg = 'كمّل، لسه في وقت تراجع الأخطاء قبل الامتحان.';
+  if (pct >= 90) msg = 'ممتاز! انت جاهز للامتحان.';
+  else if (pct >= 75) msg = 'كويس جدًا. راجع الأخطاء بس وتبقى تمام.';
+  else if (pct >= 50) msg = 'محصل نص الطريق. راجع الأخطاء دي كويس.';
+  renderResult(total, correct, pct, blank, msg);
+}
+
+function renderResult(total, correct, pct, blank, msg){
+  const items = DATA.questions.map((q,k) => {
+    const a = ans[k];
+    const isRight = a === q.correct;
+    if (wrongOnly && isRight) return '';
+    let your;
+    if (a === null) your = `<div class="qz-rline qz-rmiss">إجابتك: محلتوش</div>`;
+    else your = `<div class="qz-rline ${isRight?'qz-rok':'qz-rbad'}">إجابتك: ${L[a]}) <bdi>${esc(q.opts[a])}</bdi></div>`;
+    return `<div class="qz-ritem">
+      <div class="qz-tagline"><span class="qz-qid">${q.id}</span>
+        <span class="qz-secsub">الفصل ${q.ch} · ${esc(q.chName)}</span></div>
+      <div class="qz-stem">${esc(q.stem)}</div>
+      ${q.code ? `<pre class="qz-code"><code>${esc(q.code)}</code></pre>` : ''}
+      ${your}
+      ${isRight ? '' : `<div class="qz-rline qz-rok">الصح: ${L[q.correct]}) <bdi>${esc(q.opts[q.correct])}</bdi></div>`}
+      <div class="qz-ar">${esc(q.explain)}</div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `<div class="qz-app">
+    ${brand()}
+    <div class="qz-hero">
+      <div class="qz-hscore">${pct}%</div>
+      <div>${correct} صح من ${N}${blank?` · ${blank} محلتوش`:''}</div>
+      <div class="qz-htime">الوقت: ${fmt(total)}</div>
+      <div class="qz-hmsg">${msg}</div>
+    </div>
+    <div class="qz-gbtns">
+      <button class="qz-prev" id="againBtn">حل تاني من الأول</button>
+      <button class="qz-next" id="toggleWrong">${wrongOnly?'كل الأسئلة':'الأخطاء بس'}</button>
+    </div>
+    <div class="qz-sechd">المراجعة</div>
+    <div class="qz-secsub">كل سؤال بإجابتك والإجابة الصح وسبب مختصر.</div>
+    ${items || '<div class="qz-how">مفيش أخطاء 🎉</div>'}
+  </div>`;
+  document.getElementById('againBtn').onclick = () => {
+    ans.fill(null); revealed.clear(); marked.clear(); cur = 0; done = false; wrongOnly = false;
+    t0 = Date.now(); renderQuiz();
+  };
+  document.getElementById('toggleWrong').onclick = () => {
+    wrongOnly = !wrongOnly; renderResult(total, correct, pct, blank, msg);
+  };
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
